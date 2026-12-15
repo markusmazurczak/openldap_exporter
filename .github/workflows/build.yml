@@ -23,6 +23,8 @@ jobs:
         with:
           # latest patch of the Go line the image is built with (Containerfile); keep in sync
           go-version: "1.27.x"
+          # the runner's cached Go may lag behind the latest patch release
+          check-latest: true
       - name: golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
